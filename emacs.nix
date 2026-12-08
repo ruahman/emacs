@@ -40,6 +40,9 @@
         js2-mode
         python-mode
 
+        # documents
+        pdf-tools
+
         # tree-sitter grammars
         treesit-grammars.with-all-grammars
         treesit-auto

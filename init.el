@@ -59,12 +59,14 @@
 
 ;; Disable line numbers for some modes
 (dolist (mode '(org-mode-hook
-		markdown-mode-hook
+		            markdown-mode-hook
                 term-mode-hook
                 text-mode-hook
                 shell-mode-hook
-                eshell-mode-hook))
+                eshell-mode-hook
+                pdf-view-mode-hook))
   (add-hook mode (lambda () (display-line-numbers-mode 0))))
+
 
 ;; keybind for eshell
 (global-set-key (kbd "C-c e") #'eshell)
@@ -372,3 +374,9 @@
   ("C-c d f" . consult-denote-find)
   ("C-c d s" . consult-denote-grep))
 
+;;;; Setup pdf-tools
+(use-package pdf-tools
+  :magic ("%PDF" . pdf-view-mode)
+  :config
+  (pdf-tools-install :no-query)
+  (setq-default pdf-view-display-size 'fit-page))
