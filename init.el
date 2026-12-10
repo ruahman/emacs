@@ -48,6 +48,7 @@
 (setenv "LANG" "en_US.UTF-8")
 (setq ispell-dictionary "en_US")
 (setq ispell-local-dictionary "en_US")
+;; if windos
 (when (eq system-type 'windows-nt)
   (setq ispell-hunspell-dict-paths-alist
         '(("en_US" "C:/Hunspell/en_US.aff"))))
@@ -112,14 +113,14 @@
   (marginalia-mode))
 
 
-;;;; search and results for min buffer
+;;;; affects order to mini-buffer
 (use-package orderless
   :ensure t
   :custom
   (completion-styles '(orderless basic)))
 
 
-;;;; mini-buffer windows
+;;;; custom mini-buffers
 (use-package consult
   :ensure t
   :bind
@@ -129,7 +130,7 @@
   ("C-x f" . consult-find)
   ("C-x r l" . consult-bookmark))
 
-;;;; snippets
+;;;; snippets/templates
 (use-package tempel
   :bind
   ("M-+" . tempel-complete)
@@ -141,9 +142,11 @@
                 '(fundamental-mode
 
                   org-mode
-
+                  ;; emacs-lisp
                   (src "#+begin_src " (p "emacs-lisp" language) n> r> n> "#+end_src")
+                  ;; typescript
                   (typescript "#+begin_src typescript" n> r> n> "#+end_src")
+                  ;; python
                   (python "#+begin_src python" n> r> n> "#+end_src")))))
   ;; wires Tempel into Emacs's completion-at-point (capf) system for the current buffer
   (defun tempel-setup-capf ()
@@ -195,6 +198,7 @@
   (setq org-directory "~/org/")
   ;; nicer indent for org headlines
   (setq org-startup-indented t)
+  ;; where org-agenda can find tasks
   (setq org-agenda-files
         '("~/org/tasks.org"))
   (setq org-capture-templates

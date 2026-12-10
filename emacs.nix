@@ -7,12 +7,12 @@
     extraPackages =
       epkgs: with epkgs; [
         # completion
-        vertico
-        marginalia
-        orderless
-        consult
+        vertico # vertical mini-buffer
+        marginalia # add marginals to mini-buffer
+        orderless # affects order to mini-buffer
+        consult # custome mini-buffers
         company
-        tempel
+        tempel # templates
 
         # ui
         doom-themes
@@ -23,10 +23,10 @@
         # org / notes
         org-superstar
         org-kanban
-        org-drill
-        org-roam
+        org-drill # try org-srs (space repetition system)
+        org-roam # second brain for personal study
         consult-org-roam
-        denote
+        denote # second brain for tech
         consult-denote
 
         # dev
