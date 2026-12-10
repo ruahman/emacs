@@ -98,28 +98,28 @@
   :hook
   (dired-mode . nerd-icons-dired-mode))
 
-;;;; pretier mini buffer
+;;;; pretier vertical mini buffer
 (use-package vertico
   :ensure t
   :init
   (vertico-mode))
 
 
-;;;; add anotations to mini buffer results
+;;;; add anotations to mini buffer
 (use-package marginalia
   :ensure t
   :init
   (marginalia-mode))
 
 
-;;;; matcher for min buffer
+;;;; search and results for min buffer
 (use-package orderless
   :ensure t
   :custom
   (completion-styles '(orderless basic)))
 
 
-;;;; mini-buffer tools
+;;;; mini-buffer windows
 (use-package consult
   :ensure t
   :bind
