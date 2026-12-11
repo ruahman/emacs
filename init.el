@@ -1,4 +1,5 @@
 ;; -*- lexical-binding: t; -*-
+;; this setups up lexical binding for elisp 
 
 ;; setup username
 (setq user-full-name "Diego Vila")
@@ -48,15 +49,16 @@
 (setenv "LANG" "en_US.UTF-8")
 (setq ispell-dictionary "en_US")
 (setq ispell-local-dictionary "en_US")
-;; if windos
+
+;; windows
 (when (eq system-type 'windows-nt)
   (setq ispell-hunspell-dict-paths-alist
         '(("en_US" "C:/Hunspell/en_US.aff"))))
 
 
 ;; setup highlight of line
-(add-hook 'emacs-lisp-mode-hook #'hl-line-mode)
-(add-hook 'elisp-mode-hook #'hl-line-mode)
+; (add-hook 'emacs-lisp-mode-hook #'hl-line-mode)
+; (add-hook 'elisp-mode-hook #'hl-line-mode)
 
 ;; Disable line numbers for some modes
 (dolist (mode '(org-mode-hook
@@ -72,7 +74,7 @@
 ;; keybind for eshell
 (global-set-key (kbd "C-c e") #'eshell)
 
-;; load use-package
+;;;; load use-package
 (require 'use-package)
 
 ;;;; doom-themes
@@ -99,28 +101,28 @@
   :hook
   (dired-mode . nerd-icons-dired-mode))
 
-;;;; pretier vertical mini buffer
+;;;; vertical mini buffer
 (use-package vertico
   :ensure t
   :init
   (vertico-mode))
 
 
-;;;; add anotations to mini buffer
+;; add anotations to mini buffer
 (use-package marginalia
   :ensure t
   :init
   (marginalia-mode))
 
 
-;;;; affects order to mini-buffer
+;; allow to search keywords out of order to mini-buffer
 (use-package orderless
   :ensure t
   :custom
   (completion-styles '(orderless basic)))
 
 
-;;;; custom mini-buffers
+;; enhanced mini-buffers
 (use-package consult
   :ensure t
   :bind
@@ -129,6 +131,27 @@
   ("C-x g" . consult-ripgrep)
   ("C-x f" . consult-find)
   ("C-x r l" . consult-bookmark))
+
+;;;; contextual actions for mini-buffer
+(use-package embark
+  :bind
+  ("C-." . embark-act)          ;; action menu for the target
+  ("M-." . embark-dwim)         ;; default action for the target
+  ("C-h B" . embark-bindings)   ;; search all current keybindings
+  :init
+  ;; C-h after a prefix key (e.g. C-x C-h) shows a searchable list of its bindings
+  (setq prefix-help-command #'embark-prefix-help-command)
+  :config
+  ;; hide the mode line in Embark Collect buffers
+  (add-to-list 'display-buffer-alist
+               '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
+                 nil
+                 (window-parameters (mode-line-format . none)))))
+
+;; embark loads this automatically once consult is loaded
+(use-package embark-consult
+  :hook
+  (embark-collect-mode . consult-preview-at-point-mode))
 
 ;;;; snippets/templates
 (use-package tempel
@@ -163,6 +186,7 @@
 ;; add project.el
 (use-package project
   :config
+  ;; mark as project when encounter .project
   (setq project-vc-extra-root-markers '(".project")))
 
 ;;; compliter
@@ -182,17 +206,17 @@
   (apheleia-global-mode +1))
 
 
-;;; Setup magit
+;;; magit
 (use-package magit
   :bind
   ("C-c m" . magit))
 
-;;;; Setup  markdown-mode
+;;;; markdown
 (use-package markdown-mode
   :hook
   (markdown-mode . hl-line-mode))
 
-;;;; Setup org-mode
+;;;; org-mode
 (use-package org
   :init
   (setq org-directory "~/org/")
@@ -203,11 +227,13 @@
         '("~/org/tasks.org"))
   (setq org-capture-templates
         '(
-	  ("i" "Inbox" entry
-	   (file+headline "~/org/inbox.org" "Inbox")
-	   "* %?\n  %i\n  %a"
-	   :empty-lines 1)
-
+          ;; inbox
+          ("i" "Inbox" entry
+           (file+headline "~/org/inbox.org" "Inbox")
+           "* %?\n  %i\n  %a"
+           :empty-lines 1)
+          
+          ;; spanish
           ("s" "Spanish" entry
            (file+headline "~/org/2_areas/spanish.org" "Spanish Vocabulary")
            "* %^{Spanish word} :drill:
@@ -227,6 +253,8 @@
 ** Notes
    %?"
            :empty-lines 1)
+
+          ;; vocabulary
           ("v" "Vocabulary" entry
            (file+headline "~/org/2_areas/vocabulary.org" "Vocabulary")
            "* %^{Word} :drill:
@@ -277,7 +305,7 @@
   (org-mode . flyspell-mode))
 
 
-;;;; Setup org-superstar
+;;;; org-superstar
 (use-package org-superstar
   :init
   (setq org-superstar-headline-bullets-list '("◉" "○" "✸" "☆" "♦"))
@@ -285,7 +313,7 @@
   :hook
   (org-mode . org-superstar-mode))
 
-;;;; use kanban boards
+;;;; org-kanban boards
 (use-package org-kanban
   :bind
   ("C-c k" . org-kanban/shift))
@@ -353,7 +381,7 @@
   ("C-c n b" . consult-org-roam-backlinks)
   ("C-c n s" . consult-org-roam-search))
 
-;;;; Set denote
+;;;; denote
 (use-package denote
   :init
   ;; where notes live (matches your existing org-directory)
@@ -370,6 +398,7 @@
   :hook
   (dired-mode . denote-dired-mode))
 
+;; consult-denote
 (use-package consult-denote
   :config
   (consult-denote-mode 1)
@@ -378,7 +407,7 @@
   ("C-c d f" . consult-denote-find)
   ("C-c d s" . consult-denote-grep))
 
-;;;; Setup pdf-tools
+;;;; pdf-tools
 (use-package pdf-tools
   :magic ("%PDF" . pdf-view-mode)
   :config

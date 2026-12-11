@@ -6,12 +6,15 @@
     extraConfig = builtins.readFile ./init.el;
     extraPackages =
       epkgs: with epkgs; [
-        # completion
+        # mini-buffers
         vertico # vertical mini-buffer
         marginalia # add marginals to mini-buffer
         orderless # affects order to mini-buffer
         consult # custome mini-buffers
-        company
+        embark # actions on minibuffer candidates / thing at point
+        embark-consult # embark <-> consult integration
+
+        company # completion
         tempel # templates
 
         # ui
