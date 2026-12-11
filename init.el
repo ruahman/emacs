@@ -115,7 +115,7 @@
   (marginalia-mode))
 
 
-;; allow to search keywords out of order to mini-buffer
+;; allow to match keywords out of order to mini-buffer
 (use-package orderless
   :ensure t
   :custom
