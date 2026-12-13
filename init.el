@@ -224,7 +224,7 @@
   (setq org-startup-indented t)
   ;; where org-agenda can find tasks
   (setq org-agenda-files
-        '("~/org/2_areas/todo.org"))
+        '("~/org/2_areas/todos.org"))
   (setq org-capture-templates
         '(
           ;; inbox
@@ -277,7 +277,7 @@
   (setq org-capture-bookmark nil) ;; disable bookmark for capture
   (setq org-refile-targets
 	'(("~/org/2_areas/inbox.org" :maxlevel . 1)
-	  ("~/org/2_areas/todo.org" :maxlevel . 1)
+	  ("~/org/2_areas/todos.org" :maxlevel . 1)
 	  ("~/org/1_projects/projects.org" :maxlevel . 1)
     ("~/org/4_archives/archives.org" :regexp . "todo")
     ("~/org/4_archives/archives.org" :regexp . "projects")))
