@@ -248,43 +248,15 @@
           ;; spanish
           ("s" "Spanish" 
            entry (file+headline "~/org/2_areas/spanish.org" "Spanish")
-           "* %^{Spanish word} :drill:
-:PROPERTIES:
-:DRILL_CARD_TYPE: twosided
-:END:
-
-** Spanish
-   %^{Spanish word}
-
-** English
-   %^{English translation}
-
-** Example
-   %^{Example sentence}
-
-** Notes
-   %?"
+           "* %^{Spanish Word}\n%?"
+           :srs-type card
            :empty-lines 1)
 
           ;; vocabulary
           ("v" "Vocabulary" 
            entry (file+headline "~/org/2_areas/vocabulary.org" "Vocabulary")
-           "* %^{Word} :drill:
-:PROPERTIES:
-:DRILL_CARD_TYPE: twosided
-:END:
-
-** Word
-   %^{Word}
-
-** Definition
-   %^{Definition}
-
-** Example
-   %^{Example}
-
-** Notes
-   %?"
+           "* %^{Vocabulary Word}\n%?"
+           :srs-type card
            :empty-lines 1)))
   (setq org-capture-bookmark nil) ;; disable bookmark for capture
   (setq org-refile-targets
