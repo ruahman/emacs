@@ -275,8 +275,8 @@
 	'(("~/org/2_areas/inbox.org" :maxlevel . 1)
 	  ("~/org/2_areas/todos.org" :maxlevel . 1)
 	  ("~/org/1_projects/projects.org" :maxlevel . 1)
-    ("~/org/4_archives/archives.org" :regexp . "todos")
-    ("~/org/4_archives/archives.org" :regexp . "projects")))
+    ("~/org/4_archives/archives.org" :regexp . "Todos")
+    ("~/org/4_archives/archives.org" :regexp . "Projects")))
 
   ;; put logs in drawer
   (setq org-log-into-drawer t)
