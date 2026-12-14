@@ -229,13 +229,25 @@
         '(
           ;; inbox
           ("i" "Inbox" entry
-           (file+headline "~/org/2_areas/inbox.org" "Inbox")
+           entry (file+headline "~/org/2_areas/inbox.org" "Inbox")
            "* %?\n  %i\n  %a"
+           :empty-lines 1)
+
+          ;; Work Log
+          ("w" "Work Log Entry"
+           entry (file+datetree "~/org/work-log.org")
+           "* %?"
+           :empty-lines 0)
+          
+          ;; todo
+          ("t" "Todo item"
+           entry (file+headline "~/org/todos.org" "todos")
+           "* TODO %?\n %i\n %a"
            :empty-lines 1)
           
           ;; spanish
           ("s" "Spanish" entry
-           (file+headline "~/org/2_areas/spanish.org" "Spanish Vocabulary")
+           entry (file+headline "~/org/2_areas/spanish.org" "Spanish")
            "* %^{Spanish word} :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: twosided
@@ -256,7 +268,7 @@
 
           ;; vocabulary
           ("v" "Vocabulary" entry
-           (file+headline "~/org/2_areas/vocabulary.org" "Vocabulary")
+           entry (file+headline "~/org/2_areas/vocabulary.org" "Vocabulary")
            "* %^{Word} :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: twosided
@@ -279,7 +291,7 @@
 	'(("~/org/2_areas/inbox.org" :maxlevel . 1)
 	  ("~/org/2_areas/todos.org" :maxlevel . 1)
 	  ("~/org/1_projects/projects.org" :maxlevel . 1)
-    ("~/org/4_archives/archives.org" :regexp . "todo")
+    ("~/org/4_archives/archives.org" :regexp . "todos")
     ("~/org/4_archives/archives.org" :regexp . "projects")))
 
   ;; put logs in drawer
