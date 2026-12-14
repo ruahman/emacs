@@ -227,15 +227,15 @@
         '("~/org/2_areas/todos.org"))
   (setq org-capture-templates
         '(
-          ;; inbox
-          ("i" "Inbox" entry
+          ;; Inbox
+          ("i" "Inbox"
            entry (file+headline "~/org/2_areas/inbox.org" "Inbox")
            "* %?\n  %i\n  %a"
            :empty-lines 1)
 
-          ;; Work Log
-          ("w" "Work Log Entry"
-           entry (file+datetree "~/org/work-log.org")
+          ;; Logs
+          ("l" "Log Entry"
+           entry (file+datetree "~/org/2_areas/logs.org")
            "* %?"
            :empty-lines 0)
           
@@ -246,7 +246,7 @@
            :empty-lines 1)
           
           ;; spanish
-          ("s" "Spanish" entry
+          ("s" "Spanish" 
            entry (file+headline "~/org/2_areas/spanish.org" "Spanish")
            "* %^{Spanish word} :drill:
 :PROPERTIES:
@@ -267,7 +267,7 @@
            :empty-lines 1)
 
           ;; vocabulary
-          ("v" "Vocabulary" entry
+          ("v" "Vocabulary" 
            entry (file+headline "~/org/2_areas/vocabulary.org" "Vocabulary")
            "* %^{Word} :drill:
 :PROPERTIES:
