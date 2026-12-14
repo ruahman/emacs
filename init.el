@@ -370,6 +370,21 @@
   ("C-c n d c" . org-roam-dailies-capture-today)
   ("C-c n d f" . org-roam-dailies-goto-date))
 
+;;;; graph view of org-roam in the browser
+(use-package org-roam-ui
+  :after org-roam
+  :config
+  ;; use the current Emacs theme in the graph
+  (setq org-roam-ui-sync-theme t)
+  ;; highlight the node for the buffer you're visiting
+  (setq org-roam-ui-follow t)
+  ;; refresh the graph when you save a note
+  (setq org-roam-ui-update-on-save t)
+  ;; open the browser when the mode starts
+  (setq org-roam-ui-open-on-start t)
+  :bind
+  ("C-c n g" . org-roam-ui-open))
+
 ;;;; integrate consult with roam
 (use-package consult-org-roam
   :custom
