@@ -77,9 +77,10 @@
       (require 'org-srs)
       (save-excursion
         (goto-char (point-min))
-        (org-back-to-heading t)
+        (unless (org-at-heading-p) (outline-next-heading))
         (org-id-get-create)
         (org-srs-item-new-interactively type)))))
+
 (add-hook 'org-capture-before-finalize-hook #'my/org-srs-capture-finalize)
 
 ;; keybind for eshell
