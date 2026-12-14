@@ -395,8 +395,8 @@
   (setq denote-prompts '(title keywords file-type))
   (setq denote-known-keywords '("meta" "tmp" "draft"))
   :bind
-  ("C-c d n" . denote)
-  ("C-c d i" . denote-link)
+  ("C-c d d" . denote)
+  ("C-c d l" . denote-link)
   :hook
   (dired-mode . denote-dired-mode))
 
