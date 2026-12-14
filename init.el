@@ -76,7 +76,7 @@
     (unless org-note-abort
       (require 'org-srs)
       (save-excursion
-        (goto-char (point-min))
+        (goto-char (org-capture-get :begin-marker 'local))
         (unless (org-at-heading-p) (outline-next-heading))
         (org-id-get-create)
         (org-srs-item-new-interactively type)))))
