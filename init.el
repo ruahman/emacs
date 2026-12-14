@@ -230,7 +230,7 @@
           ;; Inbox
           ("i" "Inbox"
            entry (file+headline "~/org/2_areas/inbox.org" "Inbox")
-           "* %?\n  %i\n  %a"
+           "* %?"
            :empty-lines 1)
 
           ;; Logs
@@ -241,8 +241,8 @@
           
           ;; todo
           ("t" "Todo item"
-           entry (file+headline "~/org/todos.org" "todos")
-           "* TODO %?\n %i\n %a"
+           entry (file+headline "~/org/2_areas/todos.org" "Todos")
+           "* TODO %?"
            :empty-lines 1)
           
           ;; spanish
