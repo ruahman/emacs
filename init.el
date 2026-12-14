@@ -70,6 +70,17 @@
                 pdf-view-mode-hook))
   (add-hook mode (lambda () (display-line-numbers-mode 0))))
 
+;; Make captures with :srs-type into org-srs items
+(defun my/org-srs-capture-finalize ()
+  (when-let ((type (org-capture-get :srs-type 'local)))
+    (unless org-note-abort
+      (require 'org-srs)
+      (save-excursion
+        (goto-char (point-min))
+        (org-back-to-heading t)
+        (org-id-get-create)
+        (org-srs-item-new-interactively type)))))
+(add-hook 'org-capture-before-finalize-hook #'my/org-srs-capture-finalize)
 
 ;; keybind for eshell
 (global-set-key (kbd "C-c e") #'eshell)
