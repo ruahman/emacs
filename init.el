@@ -332,11 +332,22 @@
   :bind
   ("C-c k" . org-kanban/shift))
 
+;;;; org-srs (spaced repetition)
+(use-package org-srs
+  :hook (org-mode . org-srs-embed-overlay-mode)
+  :bind (:map org-mode-map
+         ("C-c r s" . org-srs-review-start)
+         ("C-c r c" . org-srs-item-create)
+         ("<f5>" . org-srs-review-rate-easy)
+         ("<f6>" . org-srs-review-rate-good)
+         ("<f7>" . org-srs-review-rate-hard)
+         ("<f8>" . org-srs-review-rate-again)))
+
 ;;;; for space repetition 
-(use-package org-drill
-  :init
-  ;; fix timestamp issue
-  (setq org-time-stamp-formats '("<%Y-%m-%d %a>" . "<%Y-%m-%d %a %H:%M>")))
+; (use-package org-drill
+;   :init
+;   ;; fix timestamp issue
+;   (setq org-time-stamp-formats '("<%Y-%m-%d %a>" . "<%Y-%m-%d %a %H:%M>")))
 
 ;;;; Setup org-roam
 (use-package org-roam

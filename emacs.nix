@@ -26,7 +26,8 @@
         # org / notes
         org-superstar
         org-kanban
-        org-drill # try org-srs (space repetition system)
+        org-srs # spaced repetition (FSRS)
+        # org-drill # try org-srs (space repetition system)
         org-roam # second brain for personal study
         org-roam-ui # graph view of roam notes in the browser
         consult-org-roam
