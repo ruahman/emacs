@@ -71,17 +71,17 @@
   (add-hook mode (lambda () (display-line-numbers-mode 0))))
 
 ;; Make captures with :srs-type into org-srs items
-(defun my/org-srs-capture-finalize ()
-  (when-let ((type (org-capture-get :srs-type 'local)))
-    (unless org-note-abort
-      (require 'org-srs)
-      (save-excursion
-        (goto-char (org-capture-get :begin-marker 'local))
-        (unless (org-at-heading-p) (outline-next-heading))
-        (org-id-get-create)
-        (org-srs-item-new-interactively type)))))
-
-(add-hook 'org-capture-before-finalize-hook #'my/org-srs-capture-finalize)
+; (defun my/org-srs-capture-finalize ()
+;   (when-let ((type (org-capture-get :srs-type 'local)))
+;     (unless org-note-abort
+;       (require 'org-srs)
+;       (save-excursion
+;         (goto-char (org-capture-get :begin-marker 'local))
+;         (unless (org-at-heading-p) (outline-next-heading))
+;         (org-id-get-create)
+;         (org-srs-item-new-interactively type)))))
+;
+; (add-hook 'org-capture-before-finalize-hook #'my/org-srs-capture-finalize)
 
 ;; keybind for eshell
 (global-set-key (kbd "C-c e") #'eshell)
@@ -321,8 +321,6 @@
 (use-package org-srs
   :hook (org-mode . org-srs-embed-overlay-mode)
   :bind (:map org-mode-map
-         ("C-c r s" . org-srs-review-start)
-         ("C-c r c" . org-srs-item-create)
          ("<f5>" . org-srs-review-rate-easy)
          ("<f6>" . org-srs-review-rate-good)
          ("<f7>" . org-srs-review-rate-hard)
@@ -360,21 +358,12 @@
            "%?"
            :if-new (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
                               "#+title: ${title}\n#+filetags: :bible:\n")
-           :unnarrowed t)
-          ("c" "comment" plain
-           "%?"
-           :if-new (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
-                              "#+title: ${title}\n#+filetags: :comment:\n")
-           :unnarrowed t)
-	        ("s" "consideration" plain
-           "%?"
-           :if-new (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
-                              "#+title: ${title}\n#+filetags: :consideration:\n")
            :unnarrowed t)))
   :bind
   ("C-c n i" . org-roam-node-insert)
   ("C-c n c" . org-roam-capture)
   ("C-c n t" . org-roam-tag-add)
+  ("C-c n l" . org-roam-buffer-toggle) ;; show org-roam-buffer which shows backlinks to current node
   ("C-c n d c" . org-roam-dailies-capture-today)
   ("C-c n d f" . org-roam-dailies-goto-date))
 
