@@ -236,7 +236,8 @@
   (setq org-startup-indented t)
   ;; where org-agenda can find tasks
   (setq org-agenda-files
-        '("~/org/2_areas/todos.org"))
+        '("~/org/2_areas/todos.org"
+          "~/org/1_projects/projects.org"))
   (setq org-capture-templates
         '(
           ;; Inbox
