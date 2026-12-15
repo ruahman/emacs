@@ -341,6 +341,8 @@
   :config
   ;; keep the SQLite database in sync automatically
   (org-roam-db-autosync-mode)
+  ;; ensure that org-raom-dailies keymap is available
+  (require 'org-roam-dailies)
   ;; how to show search results for org-roam-node-find
   (setq org-roam-node-display-template
         (concat "${title:50} "
@@ -364,8 +366,8 @@
   ("C-c n c" . org-roam-capture)
   ("C-c n t" . org-roam-tag-add)
   ("C-c n l" . org-roam-buffer-toggle) ;; show org-roam-buffer which shows backlinks to current node
-  ("C-c n d c" . org-roam-dailies-capture-today)
-  ("C-c n d f" . org-roam-dailies-goto-date))
+  :bind-keymap
+  ("C-c n d" . org-roam-dailies-map))
 
 ;;;; graph view of org-roam in the browser
 (use-package org-roam-ui
