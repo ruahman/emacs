@@ -274,14 +274,14 @@
           ;; spanish
           ("s" "Spanish" 
            entry (file+headline "~/org/2_areas/spanish.org" "Spanish")
-           "* %^{Spanish Word}\n\n%?"
+           "* %^{English Word or Definition}\n\n%?"
            :srs-type card
            :empty-lines 1)
 
           ;; vocabulary
           ("v" "Vocabulary" 
            entry (file+headline "~/org/2_areas/vocabulary.org" "Vocabulary")
-           "* %^{Definition}\n\n%?"
+           "* %^{Definition or Synonym}\n\n%?"
            :srs-type card
            :empty-lines 1)))
   (setq org-capture-bookmark nil) ;; disable bookmark for capture
