@@ -421,9 +421,12 @@
   ;; (setq denote-file-type 'markdown-yaml)'
   (setq denote-prompts '(title keywords file-type))
   (setq denote-known-keywords '("meta" "tmp" "draft"))
+  (setq denote-file-type 'markdown-toml)
   :bind
   ("C-c d d" . denote)
+  ("C-c d o" . denote-open-or-create)
   ("C-c d l" . denote-link)
+  ("C-c d b" . denote-backlinks)
   :hook
   (dired-mode . denote-dired-mode))
 
