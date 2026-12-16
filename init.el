@@ -133,6 +133,12 @@
   :custom
   (completion-styles '(orderless basic)))
 
+;; Enable recentf to track opened files across sessions
+(use-package recentf
+  :init
+  (recentf-mode 1)
+  :custom
+  (recentf-max-saved-items 100))
 
 ;; enhanced mini-buffers
 (use-package consult
@@ -142,6 +148,7 @@
   ("C-x b" . consult-buffer)
   ("C-x g" . consult-ripgrep)
   ("C-x f" . consult-find)
+  ("C-x C-r" . consult-recent-file)
   ("C-x r l" . consult-bookmark))
 
 ;;;; contextual actions for mini-buffer
@@ -257,18 +264,24 @@
            entry (file+headline "~/org/2_areas/todos.org" "Todos")
            "* TODO %?"
            :empty-lines 1)
+
+          ;; projects
+          ("p" "Add a Project"
+           entry (file+headline "~/org/1_areas/projects.org" "Projects")
+           "* TODO %?"
+           :empty-lines 1)
           
           ;; spanish
           ("s" "Spanish" 
            entry (file+headline "~/org/2_areas/spanish.org" "Spanish")
-           "* %^{Spanish Word}\n%?"
+           "* %^{Spanish Word}\n\n%?"
            :srs-type card
            :empty-lines 1)
 
           ;; vocabulary
           ("v" "Vocabulary" 
            entry (file+headline "~/org/2_areas/vocabulary.org" "Vocabulary")
-           "* %^{Vocabulary Word}\n%?"
+           "* %^{Definition}\n\n%?"
            :srs-type card
            :empty-lines 1)))
   (setq org-capture-bookmark nil) ;; disable bookmark for capture
