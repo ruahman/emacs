@@ -47,8 +47,8 @@
 ;; setup ispell
 (setq ispell-program-name "hunspell")
 (setenv "LANG" "en_US.UTF-8")
-(setq ispell-dictionary "en_US")
-(setq ispell-local-dictionary "en_US")
+(setq ispell-dictionary "en_US,es_PR")
+(setq ispell-local-dictionary "en_US,es_PR")
 
 ;; windows
 (when (eq system-type 'windows-nt)
