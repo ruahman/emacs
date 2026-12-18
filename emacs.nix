@@ -27,6 +27,17 @@
         org-superstar
         org-kanban
         org-srs # spaced repetition (FSRS)
+        # org-babel support for typst (not in nixpkgs, built from github)
+        (trivialBuild {
+          pname = "ob-typst";
+          version = "1.0.0-unstable-2024-01-27";
+          src = pkgs.fetchFromGitHub {
+            owner = "Cj-bc";
+            repo = "ob-typst";
+            rev = "fa4aeb8d28e287f3d89c488e371bb93e62e7db8b";
+            hash = "sha256-fltKyXmSEhHvLy/HgFGF9DxdYzNnST5FPyCB3tmfyTA=";
+          };
+        })
         # org-drill # try org-srs (space repetition system)
         org-roam # second brain for personal study
         org-roam-ui # graph view of roam notes in the browser
@@ -44,6 +55,7 @@
         typescript-mode
         js2-mode
         python-mode
+        typst-ts-mode
 
         # documents
         pdf-tools
