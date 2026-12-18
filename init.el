@@ -306,6 +306,13 @@
   (setq org-src-fontify-natively t)
   (setq org-src-tab-acts-natively t)
   (add-to-list 'org-src-lang-modes '("typescript" . typescript))
+  (add-to-list 'org-src-lang-modes '("typst" . typst-ts))
+
+  ;; org-babel languages
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   '((emacs-lisp . t)
+     (typst . t)))
 
   :bind 
   ("C-c a" . org-agenda)
