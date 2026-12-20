@@ -188,6 +188,8 @@
                   (src "#+begin_src " (p "emacs-lisp" language) n> r> n> "#+end_src")
                   ;; typescript
                   (typescript "#+begin_src typescript" n> r> n> "#+end_src")
+                  ;; typst
+                  (typst "#+begin_src typst" n> r> n> "#+end_src")
                   ;; python
                   (python "#+begin_src python" n> r> n> "#+end_src")))))
   ;; wires Tempel into Emacs's completion-at-point (capf) system for the current buffer
