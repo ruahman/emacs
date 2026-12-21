@@ -243,6 +243,8 @@
   (setq org-directory "~/org/")
   ;; nicer indent for org headlines
   (setq org-startup-indented t)
+  ;; when to start showing warnings for deadlines
+  (setq org-deadline-warning-days 14)
   ;; where org-agenda can find tasks
   (setq org-agenda-files
         '("~/org/2_areas/todos.org"
