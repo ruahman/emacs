@@ -7,7 +7,7 @@
 ;; set font
 (set-face-attribute 'default nil
 		    :font "iMWritingDuo Nerd Font"
-                    :height 180)
+                    :height 240)
 
 ;; stop making backup files
 (setq make-backup-files nil)
