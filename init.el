@@ -466,6 +466,9 @@
         (gptel-make-ollama "Ollama"
           :host "localhost:11434"
           :stream t
+          ;; ollama defaults to a 4096-token window, which silently truncates
+          ;; buffers added as context; 16k is ~12k words.
+          :request-params '(:options (:num_ctx 16384))
           :models '((qwen3.5:4b
                      :description "Qwen3.5 4B: best writing (~7.5 tok/s)"
                      ;; thinking off: much faster replies on this laptop
@@ -474,9 +477,26 @@
                      :description "Llama 3.2 3B: faster replies (~12 tok/s)")
                     (hermes3:3b
                      :description "Nous Hermes 3 3B (~12.8 tok/s)"))))
+  ;; Second backend: OpenRouter (cloud), for long documents. Pick it via C-c g m.
+  ;; The key is read at request time from the env file shared with Hermes/OpenClaw
+  ;; (line: OPENROUTER_API_KEY=sk-or-...), so it never lives in this repo.
+  (defun my/openrouter-api-key ()
+    (with-temp-buffer
+      (insert-file-contents (expand-file-name "~/.config/hermes/env"))
+      (if (re-search-forward "^OPENROUTER_API_KEY=\\(.+\\)$" nil t)
+          (string-trim (match-string 1))
+        (user-error "OPENROUTER_API_KEY not found in ~/.config/hermes/env"))))
+  (gptel-make-openai "OpenRouter"
+    :host "openrouter.ai"
+    :endpoint "/api/v1/chat/completions"
+    :stream t
+    :key #'my/openrouter-api-key
+    :models '((z-ai/glm-5.2
+               :description "GLM-5.2: strongest open-weight writer on OpenRouter")))
   (setq gptel-default-mode 'org-mode)
   :bind
   ("C-c g g" . gptel)          ; open a chat buffer
   ("C-c g s" . gptel-send)     ; send region / text up to point
   ("C-c g m" . gptel-menu)     ; switch model, options
-  ("C-c g r" . gptel-rewrite)) ; rewrite region
+  ("C-c g r" . gptel-rewrite)  ; rewrite region
+  ("C-c g a" . gptel-add))     ; add region/buffer (or dired files) to context
