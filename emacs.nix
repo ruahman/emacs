@@ -60,6 +60,9 @@
         # documents
         pdf-tools
 
+        # ai
+        gptel # LLM client; configured for the local ollama server
+
         # tree-sitter grammars
         treesit-grammars.with-all-grammars
         treesit-auto

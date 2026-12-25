@@ -457,3 +457,26 @@
   :config
   (pdf-tools-install :no-query)
   (setq-default pdf-view-display-size 'fit-page))
+
+;;;; gptel (LLM client, local ollama on localhost:11434)
+(use-package gptel
+  :config
+  (setq gptel-model 'qwen3.5:4b
+        gptel-backend
+        (gptel-make-ollama "Ollama"
+          :host "localhost:11434"
+          :stream t
+          :models '((qwen3.5:4b
+                     :description "Qwen3.5 4B: best writing (~7.5 tok/s)"
+                     ;; thinking off: much faster replies on this laptop
+                     :request-params (:think :json-false))
+                    (llama3.2:3b
+                     :description "Llama 3.2 3B: faster replies (~12 tok/s)")
+                    (hermes3:3b
+                     :description "Nous Hermes 3 3B (~12.8 tok/s)"))))
+  (setq gptel-default-mode 'org-mode)
+  :bind
+  ("C-c g g" . gptel)          ; open a chat buffer
+  ("C-c g s" . gptel-send)     ; send region / text up to point
+  ("C-c g m" . gptel-menu)     ; switch model, options
+  ("C-c g r" . gptel-rewrite)) ; rewrite region
