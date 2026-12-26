@@ -62,6 +62,20 @@
 
         # ai
         gptel # LLM client; configured for the local ollama server
+        # MCP server inside Emacs: lets AI agents (claude-code etc.) talk to the
+        # running daemon over a unix socket (not in nixpkgs, built from github)
+        (melpaBuild {
+          pname = "mcp-server";
+          version = "0.7.0-unstable-2026-11-10";
+          src = pkgs.fetchFromGitHub {
+            owner = "rhblind";
+            repo = "emacs-mcp-server";
+            rev = "6509202560334fbbd6e989c600293c860ca76be0";
+            hash = "sha256-yF0ojr/+CGhCA7lhzhUijQ6qcWC6jY6EbgK6+8TM7jo=";
+          };
+          # tool modules live in tools/; flatten them onto the load-path
+          files = ''("*.el" "tools/*.el")'';
+        })
 
         # tree-sitter grammars
         treesit-grammars.with-all-grammars

@@ -500,3 +500,13 @@
   ("C-c g m" . gptel-menu)     ; switch model, options
   ("C-c g r" . gptel-rewrite)  ; rewrite region
   ("C-c g a" . gptel-add))     ; add region/buffer (or dired files) to context
+
+;;;; mcp-server (lets AI agents drive this Emacs over a unix socket)
+;; Socket: ~/.emacs.d/emacs-mcp-server.sock (agents.nix points socat at it).
+;; Exposes eval-elisp, so anything that can reach the socket can run elisp.
+(use-package mcp-server
+  :init
+  (setq mcp-server-socket-directory (expand-file-name "~/.emacs.d/"))
+  :config
+  ;; start once the daemon (or a normal emacs) has finished loading init
+  (add-hook 'emacs-startup-hook #'mcp-server-start-unix))
