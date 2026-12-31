@@ -458,41 +458,59 @@
   (pdf-tools-install :no-query)
   (setq-default pdf-view-display-size 'fit-page))
 
-;;;; gptel (LLM client, local ollama on localhost:11434)
+;;;; gptel (LLM client: OpenRouter by default, local ollama as fallback)
 (use-package gptel
   :config
-  (setq gptel-model 'qwen3.5:4b
-        gptel-backend
-        (gptel-make-ollama "Ollama"
-          :host "localhost:11434"
-          :stream t
-          ;; ollama defaults to a 4096-token window, which silently truncates
-          ;; buffers added as context; 16k is ~12k words.
-          :request-params '(:options (:num_ctx 16384))
-          :models '((qwen3.5:4b
-                     :description "Qwen3.5 4B: best writing (~7.5 tok/s)"
-                     ;; thinking off: much faster replies on this laptop
-                     :request-params (:think :json-false))
-                    (llama3.2:3b
-                     :description "Llama 3.2 3B: faster replies (~12 tok/s)")
-                    (hermes3:3b
-                     :description "Nous Hermes 3 3B (~12.8 tok/s)"))))
-  ;; Second backend: OpenRouter (cloud), for long documents. Pick it via C-c g m.
-  ;; The key is read at request time from the env file shared with Hermes/OpenClaw
+  ;; Local backend: ollama on localhost:11434. Pick it via C-c g m.
+  (gptel-make-ollama "Ollama"
+    :host "localhost:11434"
+    :stream t
+    ;; ollama defaults to a 4096-token window, which silently truncates
+    ;; buffers added as context; 16k is ~12k words.
+    :request-params '(:options (:num_ctx 16384))
+    :models '((qwen3.5:4b
+               :description "Qwen3.5 4B: best writing (~7.5 tok/s)"
+               ;; thinking off: much faster replies on this laptop
+               :request-params (:think :json-false))
+              (llama3.2:3b
+               :description "Llama 3.2 3B: faster replies (~12 tok/s)")
+              (hermes3:3b
+               :description "Nous Hermes 3 3B (~12.8 tok/s)")))
+  ;; Default backend: OpenRouter (cloud).
+  ;; The key is read at request time from the Hermes env file in ~/.secrets
   ;; (line: OPENROUTER_API_KEY=sk-or-...), so it never lives in this repo.
   (defun my/openrouter-api-key ()
     (with-temp-buffer
-      (insert-file-contents (expand-file-name "~/.config/hermes/env"))
+      (insert-file-contents (expand-file-name "~/.secrets/hermes-env"))
       (if (re-search-forward "^OPENROUTER_API_KEY=\\(.+\\)$" nil t)
           (string-trim (match-string 1))
-        (user-error "OPENROUTER_API_KEY not found in ~/.config/hermes/env"))))
-  (gptel-make-openai "OpenRouter"
-    :host "openrouter.ai"
-    :endpoint "/api/v1/chat/completions"
-    :stream t
-    :key #'my/openrouter-api-key
-    :models '((z-ai/glm-5.2
-               :description "GLM-5.2: strongest open-weight writer on OpenRouter")))
+        (user-error "OPENROUTER_API_KEY not found in ~/.secrets/hermes-env"))))
+  (setq gptel-model 'z-ai/glm-5.2
+        gptel-backend
+        (gptel-make-openai "OpenRouter"
+          :host "openrouter.ai"
+          :endpoint "/api/v1/chat/completions"
+          :stream t
+          :key #'my/openrouter-api-key
+          ;; Prices are USD per 1M tokens, input/output, from OpenRouter on 2026-12-31.
+          ;; Writing notes are from a web search on 2026-12-31 (EQ-Bench Creative
+          ;; Writing v3, Arena). Evidence is thin; test the models yourself.
+          :models '(;; Writing: best supported. Top open-weight model on EQ-Bench CW v3 by Elo (1745.8).
+                    (z-ai/glm-5.2
+                     :description "GLM-5.2: strongest open-weight writer, 1M ctx, $0.065/$5.20 per 1M in/out")
+                    ;; Writing: ~10th in Arena's creative-writing ranking (one blog).
+                    (google/gemini-3.8-flash
+                     :description "Gemini 3.8 Flash: fast, 1M ctx, $0.825/$4.125 per 1M in/out")
+                    ;; Writing: unscored; older V4 trails GLM. Good budget pick for bulk drafts.
+                    (deepseek/deepseek-v4.1-flash
+                     :description "DeepSeek V4.1 Flash: 1M ctx, $0.13/$0.59 per 1M in/out")
+                    ;; Writing: cheap pick; beats much larger models on EQ-Bench CW v3 rubric.
+                    (google/gemma-4-31b-it
+                     :description "Gemma 4 31B: open-weight, 256k ctx, $0.059/$0.098 per 1M in/out")
+                    ;; Writing: second opinion to GLM. Older K2.6 has the top open-weight
+                    ;; EQ-Bench CW v3 rubric score (16.67); K3.1 Pro itself unscored.
+                    (moonshotai/kimi-k3.1-pro
+                     :description "Kimi K3.1 Pro: Moonshot's flagship, 1M ctx, $0.30/$8.00 per 1M in/out"))))
   (setq gptel-default-mode 'org-mode)
   :bind
   ("C-c g g" . gptel)          ; open a chat buffer
