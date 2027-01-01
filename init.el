@@ -305,6 +305,13 @@
   ;; respect content of header when creating a new one
   (setq org-insert-heading-respect-content t)
 
+  ;; don't truncate long lines in org buffers
+  (setq org-startup-truncated nil)
+
+  :hook
+  ;; soft-wrap lines at word boundaries
+  (org-mode . visual-line-mode)
+
   :config
   ;; setup org source blocks
   (setq org-src-fontify-natively t)
