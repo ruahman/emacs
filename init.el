@@ -221,6 +221,17 @@
 (use-package eglot
   :hook (python-mode . eglot-ensure))
 
+;;;; typst
+;; :mode registers the file type here because the package's own autoloads
+;; fail (they use define-compilation-mode before compile is loaded)
+(use-package typst-ts-mode
+  :mode "\\.typ\\'"
+  :hook (typst-ts-mode . eglot-ensure))
+
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(typst-ts-mode . ("tinymist"))))
+
 ;; formater
 (use-package apheleia
   :config
